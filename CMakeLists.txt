@@ -4,7 +4,7 @@ project(vectordb LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_library(vectordb src/distance.cpp src/vector_store.cpp)
+add_library(vectordb src/distance.cpp src/vector_store.cpp src/exact_search.cpp)
 target_include_directories(vectordb PUBLIC include)
 
 enable_testing()
@@ -15,3 +15,7 @@ add_test(NAME distance COMMAND test_distance)
 add_executable(test_vector_store tests/test_vector_store.cpp)
 target_link_libraries(test_vector_store PRIVATE vectordb)
 add_test(NAME vector_store COMMAND test_vector_store)
+
+add_executable(test_exact_search tests/test_exact_search.cpp)
+target_link_libraries(test_exact_search PRIVATE vectordb)
+add_test(NAME exact_search COMMAND test_exact_search)

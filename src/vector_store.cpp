@@ -24,3 +24,4 @@ const float *VectorStore::get(std::size_t id) const {
 }
 
 std::size_t VectorStore::size() const { return data_.size() / dim_; }
+std::size_t VectorStore::dim() const { return dim_; }
