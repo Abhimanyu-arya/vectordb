@@ -4,9 +4,8 @@ project(vectordb LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_library(vectordb src/distance.cpp src/vector_store.cpp src/exact_search.cpp src/hnsw.cpp)
-target_include_directories(vectordb PUBLIC include)
-
+add_library(vectordb src/distance.cpp src/vector_store.cpp src/exact_search.cpp src/hnsw.cpp src/dataset_io.cpp)
+target_include_directories(vectordb PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 enable_testing()
 add_executable(test_distance tests/test_distance.cpp)
 target_link_libraries(test_distance PRIVATE vectordb)
@@ -23,3 +22,11 @@ add_test(NAME exact_search COMMAND test_exact_search)
 add_executable(test_hnsw tests/test_hnsw.cpp)
 target_link_libraries(test_hnsw PRIVATE vectordb)
 add_test(NAME hnsw COMMAND test_hnsw)
+
+add_executable(test_dataset_io tests/test_dataset_io.cpp)
+target_link_libraries(test_dataset_io PRIVATE vectordb)
+add_test(NAME dataset_io COMMAND test_dataset_io)
+
+add_executable(test_sift tests/test_sift.cpp)
+target_link_libraries(test_sift PRIVATE vectordb)
+add_test(NAME sift COMMAND test_sift ${CMAKE_SOURCE_DIR}/data/siftsmall)
