@@ -4,6 +4,12 @@ project(vectordb LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Single-config generators (Ninja, Makefiles): default to Release.
+# Visual Studio generators ignore this; build with --config Release instead.
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
 add_library(vectordb src/distance.cpp src/vector_store.cpp src/exact_search.cpp src/hnsw.cpp src/dataset_io.cpp)
 target_include_directories(vectordb PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 enable_testing()
@@ -30,3 +36,8 @@ add_test(NAME dataset_io COMMAND test_dataset_io)
 add_executable(test_sift tests/test_sift.cpp)
 target_link_libraries(test_sift PRIVATE vectordb)
 add_test(NAME sift COMMAND test_sift ${CMAKE_SOURCE_DIR}/data/siftsmall)
+add_executable(bench_sift tests/bench_sift.cpp)
+target_link_libraries(bench_sift PRIVATE vectordb)
+if(WIN32)
+  target_link_libraries(bench_sift PRIVATE psapi)
+endif()
