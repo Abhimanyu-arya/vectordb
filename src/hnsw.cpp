@@ -18,6 +18,16 @@ HNSW::HNSW(const VectorStore &store, std::size_t M, std::size_t ef_construction,
 
 std::size_t HNSW::size() const { return links_.size(); }
 
+// A node whose top level is L has L+1 link lists (layers 0..L), so it is
+// counted on each of those layers.
+std::vector<std::size_t> HNSW::nodes_per_layer() const {
+  std::vector<std::size_t> counts(static_cast<std::size_t>(max_level_ + 1), 0);
+  for (const auto &node_layers : links_)
+    for (std::size_t l = 0; l < node_layers.size(); ++l)
+      ++counts[l];
+  return counts;
+}
+
 float HNSW::dist(const float *q, std::uint32_t id) const {
   return l2_squared(q, store_.get(id), store_.dim());
 }

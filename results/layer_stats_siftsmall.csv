@@ -1,0 +1,6 @@
+# siftsmall  N=10000  M=16  efC=100
+layer,nodes,expected,ratio_to_layer_below
+0,10000,10000.0,0.0
+1,590,625.0,16.9
+2,43,39.1,13.7
+3,1,2.4,43.0

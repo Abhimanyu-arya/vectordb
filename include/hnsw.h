@@ -24,6 +24,9 @@ public:
 
   std::size_t size() const;
 
+  // counts[l] = number of nodes present on layer l (every node is on layer 0).
+  std::vector<std::size_t> nodes_per_layer() const;
+
 private:
   using Candidate = std::pair<float, std::uint32_t>; // (distance, id)
 

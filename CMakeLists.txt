@@ -41,3 +41,6 @@ target_link_libraries(bench_sift PRIVATE vectordb)
 if(WIN32)
   target_link_libraries(bench_sift PRIVATE psapi)
 endif()
+
+add_executable(layer_stats tests/layer_stats.cpp)
+target_link_libraries(layer_stats PRIVATE vectordb)
