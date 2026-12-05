@@ -198,3 +198,7 @@ scripts/         dataset conversion
 plot_results.py  recall-vs-QPS plot
 results/         benchmark CSVs, plots and logs
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
